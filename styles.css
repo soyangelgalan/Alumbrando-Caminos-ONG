@@ -1,0 +1,1153 @@
+/* ESTILOS GENERALES */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --colorTextos:#242423 ; 
+    --colorFondoCuestionario:#EDDDBD ;
+    --colorEnlacesHover:#dd9a52 ;
+    --colorCTAyLeerMas:#dd9a52 ; 
+    --colorBackground:#ffffff ; 
+    --colorBotones: #242423;
+    --colorBackgroundFooter: #05262E;
+}
+
+/* Google Fonts */
+.montserrat{
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+html{
+    font-size: 16px; /* Esto es el estilo que define el espacio para el rem */
+    height: 100%;
+}
+
+body{
+    font-family: "Montserrat", sans-serif;
+    color: var(--colorTextos);
+    font-size: 1rem;
+    background-color: var(--colorBackground);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+main{
+    flex: 1; /* Para que en los enlaces el footer pueda estar abajo */
+}
+
+/* DEFINIMOS ANCHO DEL CONTENEDOR */
+.container{
+    width: 80%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    /* overflow: hidden; */
+    background-color: var(--colorBackground);
+}
+
+/* ESTILOS HEADER */
+.menu{
+    margin-top: 15px;
+    margin-bottom: 5px;
+    display: flex; /* pone logo y enlaces en fila */
+    align-items: center; /* Centra verticalmente todo */
+    height: auto; /* Altura fija del menú */
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    
+/*     border: 1px dotted; */
+}
+
+/* Contenedor logo del header */
+.menu__logo{
+    display: flex; 
+    align-items: center; /* Centra el logo verticalmente */
+    height: 100%; /* Ocupa toda la altura del menú (100px) */
+    margin-right: 20px;
+/*     border: 1px dotted; */
+    background-size: cover; /* Para que la imagen ocupe toda la caja sin deformar la imagen */
+}
+
+/* Logo del header */
+.logo__imagen{
+    display: block; /* EVITA espacio fantasma debajo */
+    height: 130px; /* Tamaño fijo para el logo */
+    margin-left: 10px;
+}
+
+/* ESTILOS ENLACES */
+.enlaces__lista{
+    display: flex; /* Pone los enlaces en fila (no en columna) */
+    align-items: center; /* Centra verticalmente todo */
+    list-style: none; /* Elimina los puntitos de la lista */
+    gap: 2.5rem; /* AÑADE espacio entre enlaces; */
+    margin-right: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.menu__derecha{
+    display: flex; /*Pone los enlaces en fila*/
+    align-items: center;
+    list-style: none;/*Quita los puntos de los enlaces*/
+    gap: 1.5rem; /*AÑADE espacio entre los enlaces*/
+    margin-right: 0px; /*añade un margen en el lado derecho de la caja*/
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+.enlaces__a{
+    text-decoration: none; /* Para quitar el subrayado a los enlaces */
+    color: var(--colorTextos);
+    font-weight: 600; /*Para determinar el grosor de la tipografía*/
+}
+
+.enlaces__a:hover{ /* Pseudoclases: En este caso ponemos una pseudoclase para cuando clicas en la web */
+    text-decoration: none;
+    color: var(--colorEnlacesHover);
+}
+
+/* Botón Hazte socio */
+.menu__boton{
+    border: 2px solid;
+    padding: 13px 18px;
+    color: var(--colorBotones);
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border-bottom-left-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Animación del botón */
+.menu__boton:hover{
+    background-color: var(--colorEnlacesHover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    border: 2px solid var(--colorEnlacesHover);
+}
+
+/* Texto del botón */
+.enlaces__b{
+    text-decoration:none;
+    /* background-color: var(--colorBotones); /*Añade un fondo de color al enlace*/ 
+    /* padding: 30px; /*Hace que el fondo sea más ancho*/ 
+    color: var(--colorTextos); 
+    font-weight: 700; /*Para determinar el grosor de la tipografía*/
+}
+
+/* Animación texto del botón */
+.menu__boton:hover .enlaces__b{
+    color: var(--colorBackground);
+}
+
+/* HAMBURGER MENU */
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--colorTextos);
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+.menu-toggle:checked ~ .hamburger span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.menu-toggle:checked ~ .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle:checked ~ .hamburger span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* ESTILOS HERO */
+.hero{
+
+    display: flex;
+    height: 500px; /* Tamaño del contenedor para la imagen */
+    background-size: cover; /* Para que la imagen ocupe toda la caja sin deformar la imagen */
+    background-position: center; /* Para mover la imagen donde queramos, en este caso el centro */
+    margin: 0 -20px; /* El -20 es para contrarestar los +20 que hemos puesto anteriormente, para los móviles */
+ /*    border: 1px dotted; */
+    justify-content: space-between;
+}
+
+/* Imagen del hero */
+.hero__imagen{
+
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    background-size: cover;
+    margin-bottom: 20px;
+    margin-left: 65px;
+/*     border: 1px solid; */
+}
+
+/* Animación efecto bombilla encendida */
+.hero__imagen:hover img{
+    content: url(imágenes/Bombilla\ encendida.webp);
+    opacity: 1;
+}
+
+.hero__contenedor{
+    height: 100%;
+    display: flex; /* Para que se ubiquen de forma vertical los elementos */
+    flex-direction: column; /* Elementos en COLUMNA (uno debajo del otro) */
+    justify-content: center; /* En qué parte del contenedor quiero que se coloque verticalmente (al principio, al centro, al final...) */
+    align-items: end; /* En qué parte horizontalmente quiero el contenido */
+    text-align: right; /* Cómo quiero que se alineen los items, es decir, justificar el texto */
+    gap: 4%; /* Para separar los elementos con la medida exacta que nosotros le indiquemos */
+    color: var(--colorCTAyLeerMas);
+    margin-right: 65px;
+    flex-wrap: wrap;
+}
+
+.hero__titulo{
+    font-size: 2rem;
+    color: var(--colorTextos);
+}
+
+.hero__texto{
+    font-size: 1.3rem;
+    color: var(--colorTextos);
+}
+
+.hero__cta{
+    width: 100%;
+    max-width: 330px;
+    display: block; /* Realmente no haría falta, esto sirve para que se comporte como bloque */
+    padding: 12px 0;
+    margin-top: 10px;
+    background: var(--colorBotones);
+    text-align: center; /* Donde quiero que esté colocado el texto en el botón */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.hero__cta__texto{
+    color: var(--colorBackground);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.hero__cta:hover{
+    background-color: var(--colorCTAyLeerMas);
+}
+
+.hero__cta:hover .hero__cta__texto{
+    color: var(--colorTextos);
+}
+
+/* ESTILOS NOTICIAS */
+.noticias{
+    /* border: 1px dotted; */
+    margin: 60px -20px;
+}
+
+.noticias__inicio{
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/* Título de las noticias */
+.noticias__inicio__titulo{
+    background-color: var(--colorCTAyLeerMas);
+    display: inline;
+    color: var(--colorTextos);
+    padding-inline: 5px;
+    font-size: 1.25rem;
+}
+
+/* Texto derecho, descripción sección noticias */
+.noticias__inicio__descripcion{
+    margin-left:30px;
+    color: var(--colorTextos);
+    font-size: 1.25rem;
+}
+
+.contenedor__noticias{
+    justify-content: space-between;
+    /* border: 1px dotted; */
+}
+
+.contenedor__noticias__arriba{
+    /* border: 1px dotted; */
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.contenedor__noticias__abajo{
+    /* border: 1px dotted; */
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Noticias 1 y 4 de color blanco */
+.noticia__blanca{
+    width: 575px;
+/*     border: 1px dotted; */
+    justify-content: center; /* En qué parte del contenedor quiero que se coloque verticalmente (al principio, al centro, al final...) */
+    background-color: var(--colorBackground);
+    border: 3px solid var(--colorBotones); 
+    border-bottom-width: 6px;
+    padding: 30px;
+    color: var(--colorBotones);
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Noticias 2 y 3 de color negro */
+.noticia__negra{
+    width: 575px;
+    /* border: 1px dotted; */
+    justify-content: center; /* En qué parte del contenedor quiero que se coloque verticalmente (al principio, al centro, al final...) */
+    background-color: var(--colorBotones);
+    border: 3px solid var(--colorBotones); 
+    border-bottom-width: 6px;
+    padding: 30px;
+    color: var(--colorBotones);
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efectos hover para los artículos de las noticias */
+.noticia__blanca:hover,
+.noticia__negra:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 18px 25px rgba(0,0,0,0.22);
+}
+
+.noticia__izquierda{
+/*     border: 1px dotted; */
+    margin-right: 1rem;
+    flex-direction: column;
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.noticia__derecha{
+/*     border: 1px dotted crimson; */
+    background-size: cover;
+    height: 200px;
+    display: flex;
+}
+
+.noticia__imagen{
+/*     border: 1px dotted chartreuse; */
+    width: 100%;
+    margin: auto;
+    align-items: center;
+    justify-content: center; /* En qué parte del contenedor quiero que se coloque verticalmente (al principio, al centro, al final...) */
+    background-size: cover; /* Para que la imagen ocupe toda la caja sin deformar la imagen */
+}
+
+.noticia__fecha{
+    width: 280px;
+/*     border: 1px dotted; */
+    color: var(--colorTextos);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.noticia__fecha__negra{
+    width: 280px;
+/*     border: 1px dotted; */
+    color: var(--colorBackground);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 20px; 
+}
+
+.noticia__titulo{
+/*     width: 280px; */
+/*     border: 1px dotted; */
+/*     background-color: var(--colorCTAyLeerMas); */
+/*     display: inline; */
+    color: var(--colorTextos);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 1.33rem;
+}
+
+.noticia__titulo__span{
+    display: inline-block;
+    background-color: var(--colorCTAyLeerMas);   /* naranja */
+    color: var(--colorTextos);
+    padding: 2px 6px;
+}
+
+.noticia__titulo__negra{
+    width: 280px;
+/*     border: 1px dotted; */
+/*     background-color: var(--colorBackground);
+    display: inline; */
+    color: var(--colorTextos);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 1.33rem;
+}
+
+.noticia__titulo__span--negra{
+    display: inline-block;
+    background-color: var(--colorBackground);    /* blanco */
+    color: var(--colorTextos);
+    padding: 2px 6px;
+}
+
+.noticia__descripcion{
+    width: 280px;
+/*     border: 1px dotted; */
+    display: flex;
+    font-size: 0.85rem;
+    color: var(--colorTextos);
+    text-align: start;
+    margin: 20px 0 15px 0;
+    overflow: hidden;
+/*     line-height: 1.5;
+    max-height: 80px; */
+}
+
+.noticia__descripcion__negra{
+    width: 280px;
+/*     border: 1px dotted; */
+    display: flex;
+    font-size: 0.85rem;
+    color: var(--colorBackground);
+    text-align: start;
+    margin: 20px 0 15px 0;
+    overflow: hidden;
+/*     line-height: 1.5;
+    max-height: 80px; */
+}
+
+.noticia__link{
+    text-decoration: none;
+    color: var(--colorCTAyLeerMas);
+    font-style: italic;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-top: auto;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.noticia__link__negra{
+    text-decoration: none;
+    color: var(--colorCTAyLeerMas);
+    font-style: italic;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-top: auto;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.noticia__link::after,
+.noticia__link__negra::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 2px;
+    background-color: var(--colorCTAyLeerMas);
+    transition: width 0.3s ease;
+}
+
+.noticia__link:hover::after,
+.noticia__link__negra:hover::after{
+width: 100%;
+}
+    
+/* ESTILOS TESTIMONIOS */
+.testimonios{
+/*     border: 1px dotted; */
+    margin: 50px -20px;
+}
+
+.testimonios__inicio{
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/* Título de testimonios */
+.testimonios__inicio__titulo{
+    background-color: var(--colorCTAyLeerMas);
+    display: inline;
+    color: var(--colorTextos);
+    padding-inline: 5px;
+    font-size: 1.25rem;
+}
+
+/* Descripción sección de testimonios */
+.testimonios__inicio__descripcion{
+    margin-left:30px;
+    color: var(--colorTextos);
+    font-size: 1.25rem;
+}
+
+/* ARTÍCULOS DE LOS TESTIMONIOS */
+.contenedor__testimonios{
+/*     border: 1px dotted; */
+    display: flex;
+    margin: 50px 0px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Testimonios negros */
+.testimonio{
+    width: 350px;
+    height: 100%;
+/*     border: 1px dotted; */
+    flex-direction: column; /* Elementos en COLUMNA (uno debajo del otro) */
+    background-color: var(--colorBotones);
+    color: var(--colorBackground);
+    padding: 30px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: end;
+}
+
+/* Testimonio naranja */
+.testimonio__naranja{
+    width: 350px;
+    height: 360px;
+    flex-direction: column; /* Elementos en COLUMNA (uno debajo del otro) */
+    background-color: var(--colorCTAyLeerMas);
+    color: var(--colorTextos);
+    padding: 30px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
+    margin: 20px 0;
+    display: flex;
+/*     border: 1px dotted; */
+}
+
+/* Imagen de perfil de testimonios */
+.testimonio__imagen{
+/*     border: 1px dotted chartreuse; */
+    width: 120px;
+    margin: auto;
+    align-items: center;
+    justify-content: center; /* En qué parte del contenedor quiero que se coloque verticalmente (al principio, al centro, al final...) */
+    background-size: cover; /* Para que la imagen ocupe toda la caja sin deformar la imagen */
+    transition: transform 0.4s ease;
+}
+
+/* Efecto zoom imagen de testimonios */
+.testimonio:hover .testimonio__imagen,
+.testimonio__naranja:hover .testimonio__imagen{
+    transform: scale(1.15);
+}
+
+.testimonio__fecha{
+    width: 280px;
+/*     border: 1px dotted; */
+    color: var(--colorBackground);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.testimonio__fecha__naranja{
+    width: 280px;
+/*     border: 1px dotted; */
+    color: var(--colorTextos);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.testimonio__titulo{
+    width: 280px;
+/*     border: 1px dotted; */
+    color: var(--colorBackground);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 1.33rem;
+}
+
+.testimonio__titulo__naranja{
+    width: 280px;
+/*     border: 1px dotted; */
+    color: var(--colorTextos);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 1.33rem;
+}
+
+/* Leer más para artículos negros*/
+.testimonio__link{
+/*     border: 1px dotted; */
+    text-decoration: none;
+    color: var(--colorBackground);
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 45px;
+    position: relative;
+    transition: color 0.3s ease;
+    align-self: flex-start; /* Acorta el tamaño del div a lo que ocupa la letra */
+}
+
+/* Leer más para artículos naranjas */
+.testimonio__link__naranja{
+    text-decoration: none;
+    color: var(--colorTextos);
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 20px;
+    position: relative;
+    transition: color 0.3s ease;
+    align-self: flex-start; /* Acorta el tamaño del div a lo que ocupa la letra */
+}
+
+.testimonio__link::after,
+.testimonio__link__naranja::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: var(--colorCTAyLeerMas);
+    transition: width 0.3s ease;
+}
+
+.testimonio__link:hover::after,
+.testimonio__link__naranja:hover::after{
+    width: 100%;
+}
+
+.testimonio__naranja .testimonio__link__naranja::after{
+    background-color: var(--colorTextos);
+}
+
+/* ESTILO FORMULARIO */
+.formulario{ 
+    display: flex; 
+    justify-content: space-between;
+    gap: 40px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
+    padding: 30px;
+    margin: 50px -20px 0 -20px;
+    background-color: var(--colorBackground);
+    border: 3px solid var(--colorBotones); 
+    border-bottom-width: 6px;
+}
+
+/* Contenido del formulario */
+.formulario__izquierda{ 
+    display: flex;
+    flex-direction: column;
+    width: 65%;
+}
+
+.formulario__titulo{
+    color: var(--colorTextos);
+    font-size: 1.8rem;
+    /* margin-bottom: 25px; */
+}
+
+.formulario__titulo__span{ /* Esto es para que se acorte el background color al texto */
+    background-color: var(--colorCTAyLeerMas);
+    display: inline-block;
+    color: var(--colorTextos);
+    padding: 6px 10px;
+}
+
+/* GRUPOS */
+.formulario__grupo{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+/* LABELS */
+.formulario__label{
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--colorTextos);
+}
+
+/* INPUTS */
+.formulario__input{
+    padding: 12px;
+    border: 2px solid var(--colorBotones);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.formulario__input:focus{
+    border-color: var(--colorCTAyLeerMas);
+}
+
+/* BOTÓN */
+.formulario__boton{
+    background-color: var(--colorBotones);
+    color: var(--colorBackground);
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 70px;
+    width: 180px;
+    font-family: "Montserrat", sans-serif;
+}
+/* Animación botón */
+.formulario__boton:hover{
+    background-color: var(--colorCTAyLeerMas);
+    color: var(--colorTextos)
+}
+
+/* DERECHA*/
+.formulario__derecha{
+    width: 35%;
+}
+/* Imagen */
+.formulario__img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+/* FOOTER */
+.footer{
+    background-color: var(--colorBotones);
+    color: var(--colorBackground);
+    margin-top: 60px;
+    padding: 40px 0 30px 0;
+    font-size: 0.9rem;
+}
+
+/* Para que se alargue el footer igual que en el .container */
+.footer__top,
+.footer__middle,
+.footer__bottom{
+    width: 80%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Logo, descripción y redes sociales */
+.footer__top{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;            /*Reduce separación excesiva */
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.footer__info{
+    display: flex;
+    gap: 20px;
+    max-width: 600px;
+}
+
+/* Logo de Alumbrando Caminos */
+.footer__logo{
+    width: 80px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* Texto que describe Alumbrando Caminos */
+.footer__descripcion{
+    line-height: 1.4;
+    max-width: 420px;
+}
+
+/* Redes sociales */
+/* RRSS */
+.footer__social{
+    text-align: right;
+}
+
+.footer__social__titulo{
+    color: var(--colorCTAyLeerMas);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* Iconos */
+.footer__social__iconos a{
+    color: var(--colorBackground);
+    font-size: 1.3rem;
+    margin-left: 10px;
+    transition: 0.3s;
+}
+
+/* Animación de iconos */
+.footer__social__iconos a:hover{
+    color: var(--colorCTAyLeerMas);
+}
+
+/* Div del medio */
+.footer__middle{
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 30px 0;
+}
+
+.footer__col__titulo{
+    color: var(--colorCTAyLeerMas);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Listas para las secciones del footer */
+.footer__lista{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 10px;
+}
+
+/* Enlaces dentro de las listas */
+.footer__lista a{
+    color: var(--colorBackground);
+    text-decoration: none;
+}
+
+/* Efectos hover naranjas para los enlaces de las listas */
+.footer__lista a:hover{
+    color: var(--colorCTAyLeerMas);
+}
+
+/* Parte inferior */
+.footer__bottom{
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 40px;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.footer__copy{
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+}
+
+/* Derechos de autor y Términos y Condiciones*/
+.footer__legal a{
+    color: var(--colorCTAyLeerMas);
+}
+
+/* Toggles para footer desplegable */
+.footer-toggle {
+    display: none;
+}
+
+.footer__col__titulo {
+    cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN PARA MÓVIL (767px) */
+@media (max-width: 767px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .menu__logo {
+        margin-right: 0;
+    }
+
+    .logo__imagen {
+        height: 100px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .menu__derecha {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-toggle:checked + .hamburger + .menu__derecha {
+        display: flex;
+    }
+
+    .enlaces__lista {
+        flex-direction: column;
+        gap: 1rem;
+        margin: 0;
+    }
+
+    .menu__enlaces {
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu__boton {
+        margin-top: 10px;
+    }
+
+    .hero {
+        flex-direction: column;
+        height: auto;
+        margin: 0;
+        padding: 20px 0;
+    }
+
+    .hero__imagen {
+        margin-left: 0;
+        justify-content: center;
+    }
+
+    .hero__imagen img {
+        height: 260px;
+    }
+
+    .hero__contenedor {
+        align-items: center;
+        text-align: center;
+        margin-right: 0;
+        gap: 20px;
+    }
+
+    .hero__titulo {
+        font-size: 1.5rem;
+    }
+
+    .hero__texto {
+        font-size: 1rem;
+    }
+
+    .hero__cta {
+        max-width: 250px;
+    }
+
+    .hero__cta__texto {
+        font-size: 1.2rem;
+    }
+
+    .noticias {
+        margin: 40px 0;
+    }
+
+    .noticias__inicio {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .noticias__inicio__descripcion {
+        margin-left: 0;
+    }
+
+    .contenedor__noticias__arriba,
+    .contenedor__noticias__abajo {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .noticia__blanca {
+        width: 100%;
+        max-width: 500px;
+        margin: 10px 0;
+        padding: 15px;
+    }
+
+    .noticia__negra {
+        width: 100%;
+        max-width: 500px;
+        margin: 10px 0;
+        padding: 15px;
+    }
+
+    .testimonios__inicio {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .testimonios__inicio__descripcion {
+        margin-left: 0;
+        padding: 0 20px;
+    }
+
+    .contenedor__testimonios {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .testimonio,
+    .testimonio__naranja {
+        width: 100%;
+        max-width: 350px;
+        margin: 10px 0;
+    }
+
+    .formulario {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        margin: 50px 0 0 0;
+    }
+
+    .formulario__izquierda,
+    .formulario__derecha {
+        width: 100%;
+    }
+
+    .footer__top {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        width: 100%;
+        align-items: center;
+    }
+
+    .footer__info {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footer__social {
+        flex-direction: column;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .footer__social__titulo {
+        margin-bottom: 10px;
+    }
+
+    .footer__social__iconos {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .footer__social__iconos a {
+        margin-left: 0;
+    }
+
+    .footer__middle {
+        flex-direction: column;
+        gap: 30px;
+        width: 100%;
+        align-items: center;
+    }
+
+    .footer__bottom {
+        width: 100%;
+    }
+
+    .footer__social__titulo,
+    .footer__col__titulo {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .footer__col {
+        text-align: center;
+    }
+
+    .footer__lista {
+        text-align: center;
+        display: none;
+    }
+
+    .footer-toggle:checked ~ .footer__lista {
+        display: block;
+    }
+
+    .footer__lista a {
+        text-align: center;
+    }
+
+    .footer__col__titulo::after {
+        content: "▼";
+        margin-left: 5px;
+        transition: transform 0.3s;
+    }
+
+    .footer-toggle:checked ~ .footer__col__titulo::after {
+        content: "▲";
+    }
+}
+

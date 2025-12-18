@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- MI CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <title>Alumbrando Caminos</title>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="container">
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="menu">
+
+      <!-- LOGO -->
+      <div class="menu__logo"> <!-- Caja pequeña para el logo -->
+        <a href="index.html">
+          <img src="imágenes/Logo Alumbrando Caminos.svg" alt="Logo de Alumbrando Caminos"
+            title="Logo de Alumbrando Caminos" class="logo__imagen">
+        </a>
+      </div>
+
+      <!-- HAMBURGER MENU -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <!-- ENLACES -->
+      <div class="menu__derecha"> <!-- Caja para todo el apartado de la derecha -->
+
+        <div class="menu__enlaces"> <!--Caja pequeña para los enlaces-->
+          <ul class="enlaces__lista">
+            <li> <a href="quienes-somos.html" class="enlaces__a">QUIÉNES SOMOS</a></li>
+            <li> <a href="que-hacemos.html" class="enlaces__a">QUÉ HACEMOS</a></li>
+            <li> <a href="donde-actuamos.html" class="enlaces__a" >DÓNDE ACTUAMOS</a></li>
+            <li> <a href="como-ayudar.html" class="enlaces__a">CÓMO AYUDAR</a></li>
+          </ul>
+        </div>
+
+        <!-- BOTÓN HAZTE SOCIO -->
+        <div class="menu__boton">
+          <a href="hazte-socio.html" class="enlaces__b">HAZTE SOCIO</a>
+        </div>
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- FIN DEL HEADER -->
+
+  <!-- CONTENIDO PRINCIPAL "MAIN" -->
+  <main class="container">
+    <!-- SECCIÓN HERO -->
+    <section class="hero"> <!-- Caja grande con imagen de fondo -->
+
+
+      <!-- CTA -->
+      <div class="hero__imagen">
+        <img src="imágenes/Bombilla apagada.webp" alt="Imagen de una bombilla apagada">
+      </div>
+      <div class="hero__contenedor"><!-- Caja interior para organiar el contenido donde aplicaremos el flexbox -->
+        <h1 class="hero__titulo">Iluminamos la noche para<br>guiar nuevos caminos</h1>
+        <p class="hero__texto">Cada luz encendida es un refugio, una señal de<br>esperanza para quienes más lo necesitan
+        </p>
+        <!-- BOTÓN DESCUBRE CÓMO AYUDAR -->
+        <div class="hero__cta">
+          <a href="como-ayudar.html" class="hero__cta__texto">Descubre cómo ayudar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN NOTICIAS Y AVANCES -->
+    <section class="noticias">
+
+      <div class="noticias__inicio">
+
+      <div class="noticias__inicio__titulo">
+      <h2>Noticias y Avances</h2>
+      </div>
+
+      <div>
+      <p class="noticias__inicio__descripcion">Últimas iniciativas y logros que iluminan nuestras ciudades</p>
+      </div>
+
+      </div>
+       
+      <!-- ARTÍCULOS DE NOTICIAS -->
+
+      <div class="contenedor__noticias">
+
+        <div class="contenedor__noticias__arriba">
+
+
+          <!-- Noticia 1 -->
+          <article class="noticia__blanca">
+
+            <div class="noticia__izquierda">
+              <p class="noticia__fecha">5 de octubre de 2025</p>
+              <h3 class="noticia__titulo"><span class="noticia__titulo__span"> Primer “faro” instalado <br> en Madrid</span></h3>
+              <p class="noticia__descripcion">La ONG Alumbrando Caminos ha inaugurado su primer refugio luminoso...</p>
+              <a href="#" class="noticia__link">Leer más</a>
+              </div>
+
+            <div class="noticia__derecha">
+              <img src="imágenes/imagen_noticias_primera.webp" alt="Imagen Noticia 2" class="noticia__imagen">
+            </div>
+            
+          </article>
+
+          <!-- Noticia 2 -->
+          <article class="noticia__negra">
+            <div class="noticia__izquierda">
+            <p class="noticia__fecha__negra">22 de septiembre de 2025</p>
+            <h3 class="noticia__titulo__negra"> <span class="noticia__titulo__span--negra">Negocios apoyan la red <br> solidaria</span></h3>
+            <p class="noticia__descripcion__negra">Más de 50 tiendas y cafeterías se han sumado a la iniciativa, comprometiéndose a apoyar...</p>
+            <a href="#" class="noticia__link__negra">Leer más</a>
+            </div>
+            <div class="noticia__derecha">
+              <img src="imágenes/imagen_noticias_segunda.webp" alt="Imagen Noticia 2" class="noticia__imagen">
+            </div>
+          </article>
+        
+        
+        </div>
+
+        <div class="contenedor__noticias__abajo">
+
+
+        <!-- Noticia 3 -->
+        <article class="noticia__negra">
+            <div class="noticia__izquierda">
+            <p class="noticia__fecha__negra">3 de agosto de 2025</p>
+            <h3 class="noticia__titulo__negra"> <span class="noticia__titulo__span--negra">Tecnologia solar y la <br> inclusión urbana</span></h3>
+            <p class="noticia__descripcion__negra">Los refugios de Alumbrando Caminos utilizan energía solar, reduciendo su impacto...</p>
+            <a href="#" class="noticia__link__negra">Leer más</a>
+            </div>
+            <div class="noticia__derecha">
+              <img src="imágenes/imagen_noticias_tercera.webp" alt="Imagen Noticia 2" class="noticia__imagen">
+            </div>
+          </article>
+
+        <!-- Noticia 4 -->
+        <article class="noticia__blanca">
+            <div class="noticia__izquierda">
+            <p class="noticia__fecha">15 de julio de 2025</p>
+            <h3 class="noticia__titulo"><span class="noticia__titulo__span">Las calles cambian por <br> voluntarias</span></h3>
+            <p class="noticia__descripcion">Decenas de voluntarios participaron en una jornada de instalación y...</p>
+            <a href="#" class="noticia__link">Leer más</a>
+            </div>
+            <div class="noticia__derecha">
+              <img src="imágenes/imagen_noticias_cuarta.webp" alt="Imagen Noticia 2" class="noticia__imagen">
+            </div>
+          </article>
+
+
+        </div>
+
+      </div>
+
+      
+    </section>
+
+    <!-- SECCIÓN TESTIMONIOS -->
+    <section class="testimonios">
+
+      <div class="testimonios__inicio">
+
+      <div class="testimonios__inicio__titulo">
+      <h2>Voces que inspiran</h2>
+      </div>
+
+      <div>
+      <p class="testimonios__inicio__descripcion">Testimonios de personas y voluntarios que, con su historia, <br> inspiran a encender más luces en nuestras ciudades</p>
+      </div>
+
+      </div>
+
+      <div class="contenedor__testimonios">
+
+        <!-- Testimonio 1 -->
+        <article class="testimonio">
+          <a href="#">
+          <img src="imágenes/imagen_testimonios_primera.webp" alt="Testimonio de Iddin Belhorma"
+            title="Testimonio de Iddin Belhorma" class="testimonio__imagen"></a>
+          <p class="testimonio__fecha">12 de septiembre de 2025</p>
+          <h3 class="testimonio__titulo">Por primera vez, sentí que alguien me veía</h3>
+          <a href="#" class="testimonio__link">Leer más</a>
+        </article>
+
+        <!-- Testimonio 2 -->
+        <article class="testimonio__naranja">
+          <a href="#">
+          <img src="imágenes/imagen_testimonios_segunda.webp" alt="Testimonio de Verónica Luna"
+            title="Testimonio de Verónica Luna" class="testimonio__imagen"></a>
+          <p class="testimonio__fecha__naranja">28 de agosto de 2025</p>
+          <h3 class="testimonio__titulo__naranja">Estas luces me dieron más que claridad, me dieron confianza</h3>
+          <a href="#" class="testimonio__link__naranja">Leer más</a>
+        </article>
+
+        <!-- Testimonio 3 -->
+        <article class="testimonio">
+          <a href="#"> <img src="imágenes/imagen_testimonios_tercera.webp" alt="Testimonio de Loles Guijarro" title="Testimonio de Loles Guijarro" class="testimonio__imagen"></a>
+          <p class="testimonio__fecha">10 de julio de 2025</p>
+          <h3 class="testimonio__titulo">Cada faro es una señal de que no estamos solos</h3>
+          <a href="#" class="testimonio__link">Leer más</a>
+        </article>
+
+      </div>
+    </section>
+
+<!-- SECCIÓN FORMULARIO -->
+      <section class="formulario">
+
+        <!-- Contenedor parte izquierda -->
+        <div class="formulario__izquierda">
+
+          <h2 class="formulario__titulo"><span class="formulario__titulo__span">Únete a la gran red que ilumina vidas</span></h2>
+
+          <!-- Formulario -->
+          <form class="formulario__form" action="/action_page.php" method="post">
+            
+            <div class="formulario__grupo">
+            <!-- Campo de Nombre -->
+            <label for="nombre" class="formulario__label">NOMBRE</label>
+            <input type="text" id="nombre" name="nombre" class="formulario__input" required>
+              </div>
+
+              <div class="formulario__grupo">
+            <!-- Campo de Apellidos -->
+            <label for="apellidos" class="formulario__label">APELLIDOS</label>
+            <input type="text" id="apellidos" name="apellidos" class="formulario__input" required>
+             </div>
+
+             <div class="formulario__grupo">
+            <!-- Campo de Correo Electrónico -->
+            <label for="correo" class="formulario__label">CORREO ELECTRÓNICO</label>
+            <input type="email" id="correo" name="correo" class="formulario__input" required>
+              </div>
+              
+            <!-- Botón para enviar -->
+            <input type="submit" value="ENVIAR" class="formulario__boton">
+            
+          </form>
+
+          <div class="contenedor__formulario__textos">
+            <!-- Textos informativos de bajo del formulario -->
+            <p class="formulario__texto">Envíe un mensaje de texto con la palabra <strong>LUZ</strong> al
+              <strong>227385</strong> para permanecer conectado.
+            </p>
+            <p class="formulario__texto">Sitio protegido por reCAPTCHA y se aplican a la <a href="#" class="formulario__link" target="_blank">Política de privacidad</a> y a los <a href="#" target="_blank" class="formulario__link">Términos de servicio</a> de Google.</p>
+          </div>
+        </div>
+
+        <!-- Contenedor de la parte derecha -->
+        <div class="formulario__derecha">
+          <img src="imágenes/imagen_formulari.webp" class="formulario__img" alt="Voluntaria repartiendo material" title="Voluntaria repartiendo material" >
+        </div>
+
+      </section>
+
+      <!-- CIERRE DEL CONTENIDO PRINCIPAL -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <!-- Sección superior: logo + descripción + redes sociales -->
+    <div class="footer__top">
+
+      <!-- Logo + descripción -->
+      <div class="footer__info">
+        <img src="imágenes/Logo Alumbrando Caminos.svg" alt="Logo de Alumbrando Caminos" class="footer__logo">
+        <p class="footer__descripcion">Alumbrando Caminos es una ONG que transforma la oscuridad en esperanza, creando refugios iluminados que ofrecen seguridad y orientación a quienes más lo necesitan.</p>
+      </div>
+
+      <!-- Redes sociales -->
+      <div class="footer__social">
+        <h3 class="footer__social__titulo">SÍGUENOS</h3>
+
+        <div class="footer__social__iconos">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sección inferior: enlaces del sitio -->
+    <div class="footer__middle">
+
+      <!-- PROYECTOS -->
+      <div class="footer__col">
+        <input type="checkbox" id="proyectos-toggle" class="footer-toggle">
+        <label for="proyectos-toggle" class="footer__col__titulo">PROYECTOS</label>
+        <ul class="footer__lista">
+          <li><a href="#">Red de faros urbanos</a></li>
+          <li><a href="#">Innovación solar</a></li>
+          <li><a href="#">Programas de voluntariado</a></li>
+          <li><a href="#">Campañas de sensibilización</a></li>
+        </ul>
+      </div>
+
+      <!-- SOBRE NOSOTROS -->
+      <div class="footer__col">
+        <input type="checkbox" id="sobre-nosotros-toggle" class="footer-toggle">
+        <label for="sobre-nosotros-toggle" class="footer__col__titulo">SOBRE NOSOTROS</label>
+        <ul class="footer__lista">
+          <li><a href="#">Nuestra historia</a></li>
+          <li><a href="#">Equipo y colaboraciones</a></li>
+          <li><a href="#">Transparencia</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- AYUDA -->
+      <div class="footer__col">
+      <input type="checkbox" id="ayuda-toggle" class="footer-toggle">
+      <label for="ayuda-toggle" class="footer__col__titulo">AYUDA</label>
+      <ul class="footer__lista">
+        <li><a href="#">Hazte socio</a></li>
+        <li><a href="#">Dona</a></li>
+        <li><a href="#">Sé voluntario</a></li>
+        <li><a href="#">Organiza un evento</a></li>
+      </ul>
+    </div>
+
+      <!-- LEGAL -->
+      <div class="footer__col">
+      <input type="checkbox" id="legal-toggle" class="footer-toggle">
+      <label for="legal-toggle" class="footer__col__titulo">LEGAL</label>
+      <ul class="footer__lista">
+        <li><a href="#">Aviso legal</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Política de cookies</a></li>
+        <li><a href="#">Términos de uso</a></li>
+      </ul>
+    </div>
+
+    </div>
+
+    <!-- Sección final: derechos de autor -->
+    <div class="footer__bottom">
+    <p class="footer__copy">© 2025 Alumbrando Caminos. Todos los derechos reservados.</p>
+    <p class="footer__legal"> Este sitio está protegido por reCAPTCHA y se aplican la <a href="#">Política de privacidad</a> y los <a href="#">Términos de servicio</a> de Google</p>
+  </div>
+
+</footer>
+  <!-- FIN DEL FOOTER -->
+
+</body>
+
+</html>
+
+
+
